@@ -42,27 +42,51 @@ Board* initBoard(void)
  * 
  * @return None.
  */
-void printBoardState(Board* board)
+void printBoardState(const Board* board)
 {
-    const struct { uint64_t piece; char symbol; } pieces[] = {
-        {board->whiteKing, 'K'}, {board->whiteQueen, 'Q'}, {board->whiteRooks, 'R'},
-        {board->whiteKnights, 'N'}, {board->whiteBishops, 'B'}, {board->whitePawns, 'P'},
-        {board->blackKing, 'k'}, {board->blackQueen, 'q'}, {board->blackRooks, 'r'},
-        {board->blackKnights, 'n'}, {board->blackBishops, 'b'}, {board->blackPawns, 'p'}
+    if (board == NULL)
+    {
+        fprintf(stderr, "Error: Board pointer is NULL.\n");
+        return;
+    }
+    
+    const struct 
+    { 
+        uint64_t piece; 
+        char symbol; 
+    } pieces[] = 
+    {
+        {board->whiteKing, 'k'}, 
+        {board->whiteQueen, 'q'}, 
+        {board->whiteRooks, 'r'},
+        {board->whiteKnights, 'n'}, 
+        {board->whiteBishops, 'b'}, 
+        {board->whitePawns, 'p'},
+
+        {board->blackKing, 'K'}, 
+        {board->blackQueen, 'Q'}, 
+        {board->blackRooks, 'R'},
+        {board->blackKnights, 'N'}, 
+        {board->blackBishops, 'B'}, 
+        {board->blackPawns, 'P'}
     };
 
-    size_t num_pieces = sizeof(pieces) / sizeof(pieces[0]);
+    const size_t num_pieces = sizeof(pieces) / sizeof(pieces[0]);
 
     printf("\n");
-    for (int rank = 7; rank >= 0; --rank) {
+    for (int rank = NUM_RANKS - 1; rank >= 0; --rank)
+    {
         printf("%d ", rank+1);
         
-        for (int file = 0; file < 8; ++file) {
-            const uint64_t squareMask = 1ULL << (rank * 8 + file);
+        for (int file = 0; file < NUM_FILES; ++file)
+        {
+            const uint64_t squareMask = 1ULL << (rank * NUM_FILES + file);
             char symbol = '.';
             
-            for (size_t i = 0; i < num_pieces; ++i) {
-                if (pieces[i].piece & squareMask) {
+            for (size_t i = 0; i < num_pieces; ++i)
+            {
+                if (pieces[i].piece & squareMask)
+                {
                     symbol = pieces[i].symbol;
                     break;
                 }
