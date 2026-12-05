@@ -44,9 +44,33 @@ Board* initBoard(void)
  */
 void printBoardState(Board* board)
 {
-    // TODO
+    const struct { uint64_t piece; char symbol; } pieces[] = {
+        {board->blackKing, 'K'}, {board->blackQueen, 'Q'}, {board->blackRooks, 'R'},
+        {board->blackKnights, 'N'}, {board->blackBishops, 'B'}, {board->blackPawns, 'P'},
+        {board->whiteKing, 'k'}, {board->whiteQueen, 'q'}, {board->whiteRooks, 'r'},
+        {board->whiteKnights, 'n'}, {board->whiteBishops, 'b'}, {board->whitePawns, 'p'}
+    };
 
-    return;
+    size_t num_pieces = sizeof(pieces) / sizeof(pieces[0]);
+
+    for (int rank = 7; rank >= 0; --rank) {
+        printf("%d ", rank+1);
+        
+        for (int file = 0; file < 8; ++file) {
+            const uint64_t squareMask = 1ULL << (rank * 8 + file);
+            char symbol = '.';
+            
+            for (size_t i = 0; i < num_pieces; ++i) {
+                if (pieces[i].piece & squareMask) {
+                    symbol = pieces[i].symbol;
+                    break;
+                }
+            }
+            printf(" %c", symbol);
+        }
+        printf("\n");
+    }
+    printf("\n   A B C D E F G H\n");
 }
 
 int main(void)
@@ -63,6 +87,8 @@ int main(void)
     }
 
     printf("Board initialized.\n");
+    
+    printBoardState(BoardState);
 
     return EXIT_SUCCESS;
 }
