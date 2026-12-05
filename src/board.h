@@ -13,6 +13,9 @@
     E.g. Black pawns starting position would be 
 */
 
+#define NUM_RANKS 8
+#define NUM_FILES 8
+
 typedef struct
 {
     /* Black pieces */
