@@ -45,14 +45,15 @@ Board* initBoard(void)
 void printBoardState(Board* board)
 {
     const struct { uint64_t piece; char symbol; } pieces[] = {
-        {board->blackKing, 'K'}, {board->blackQueen, 'Q'}, {board->blackRooks, 'R'},
-        {board->blackKnights, 'N'}, {board->blackBishops, 'B'}, {board->blackPawns, 'P'},
-        {board->whiteKing, 'k'}, {board->whiteQueen, 'q'}, {board->whiteRooks, 'r'},
-        {board->whiteKnights, 'n'}, {board->whiteBishops, 'b'}, {board->whitePawns, 'p'}
+        {board->whiteKing, 'K'}, {board->whiteQueen, 'Q'}, {board->whiteRooks, 'R'},
+        {board->whiteKnights, 'N'}, {board->whiteBishops, 'B'}, {board->whitePawns, 'P'},
+        {board->blackKing, 'k'}, {board->blackQueen, 'q'}, {board->blackRooks, 'r'},
+        {board->blackKnights, 'n'}, {board->blackBishops, 'b'}, {board->blackPawns, 'p'}
     };
 
     size_t num_pieces = sizeof(pieces) / sizeof(pieces[0]);
 
+    printf("\n");
     for (int rank = 7; rank >= 0; --rank) {
         printf("%d ", rank+1);
         
